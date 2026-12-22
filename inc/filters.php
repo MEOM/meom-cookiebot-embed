@@ -33,9 +33,12 @@ function render_block( $block_content, $block ) {
          */
         $text = apply_filters( 'meom_cookiebot_placeholder_text', __( 'Oops! This video will not be shown because you have disabled the marketing cookies. To see the video, <a href="%s">accept marketing cookies</a>.', 'meom-cookiebot-embed' ) );
 
-        $cookie_text  = '<div class="wp-block-embed__cookiebot-message cookieconsent-optout-marketing"><p>';
+        // Cookiebot shows and hides the outer element (display: initial / none), the inner one
+        // has the layout. On one element, whichever stylesheet came last would win: a theme's
+        // display rule could keep the message visible after consent, or lose to Cookiebot's.
+        $cookie_text  = '<div class="cookieconsent-optout-marketing"><div class="wp-block-embed__cookiebot-message"><p>';
         $cookie_text .= sprintf( $text, 'javascript:Cookiebot.renew()' );
-        $cookie_text .= '</p></div>';
+        $cookie_text .= '</p></div></div>';
 
         $block_content = str_replace( 'src=', 'data-cookieconsent="marketing" data-cookieblock-src=', $block_content );
 

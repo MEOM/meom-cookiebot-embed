@@ -24,6 +24,20 @@ Or if living on the edge:
 composer require meom/meom-cookiebot-embed:dev-main
 ```
 
+## Markup
+
+The placeholder is added inside the embed block's `<figure>`:
+
+```html
+<div class="cookieconsent-optout-marketing">
+    <div class="wp-block-embed__cookiebot-message">
+        <p>Oops! This video will not be shown because you have disabled the marketing cookies. To see the video, <a href="javascript:Cookiebot.renew()">accept marketing cookies</a>.</p>
+    </div>
+</div>
+```
+
+Cookiebot shows and hides the outer `.cookieconsent-optout-marketing` element. Style the inner `.wp-block-embed__cookiebot-message`, and don't set `display` on `.cookieconsent-optout-marketing`: it would override Cookiebot and keep the message visible after consent.
+
 ## Styles
 
 This plugin doesn't output any styles. Example styles for your theme styles:
